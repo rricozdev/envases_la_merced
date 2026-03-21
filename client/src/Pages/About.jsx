@@ -95,6 +95,10 @@ export default function About() {
           description={hero.description}
           type="secondary"
           showButton={false}
+          overlay={true}
+          alt="Envases la merced - Envase PET"
+          textPosition="center"
+          size="half"
         />
 
         {/* ¿Quiénes somos? */}

@@ -57,8 +57,7 @@ export default function Button({
   } else if (iconOnly) {
     widthClass = "";
   } else {
-    widthClass =
-      "w-full sm:w-auto sm:min-w-[120px] sm:max-w-[480px] sm:mx-auto";
+    widthClass = "w-full sm:w-auto sm:min-w-[120px] sm:max-w-[480px] ";
   }
 
   const disabledStyles = disabled

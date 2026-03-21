@@ -30,7 +30,7 @@ export default function CTASection({
         ${className}
       `}
     >
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl flex flex-col justify-center items-center">
         <h2
           id="cta-title"
           className="text-2xl sm:text-3xl font-bold text-white mb-4"

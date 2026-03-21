@@ -10,7 +10,10 @@ export default function Hero({
   buttonTextSecond = "Ver Productos",
   onButtonClickSecond,
   onButtonClick,
+  overlay = false,
   alt = "imagen de fondo del hero",
+  textPosition = "left",
+  size = "full", // 👈 corregido nombre
 }) {
   const heroTypes = {
     primary: "min-h-[calc(100vh-5rem)]",
@@ -18,87 +21,115 @@ export default function Hero({
     compact: "min-h-[200px] py-8",
   };
 
+  const alignmentClasses = {
+    left: "lg:justify-start",
+    center: "lg:justify-center",
+    right: "lg:justify-end",
+  };
+
+  const alignText = {
+    right: "lg:text-right",
+    center: "lg:text-center",
+    left: "lg:text-left",
+  };
+
+  const sizeClasses = {
+    full: "w-full",
+    half: "lg:w-1/2 w-full",
+    third: "lg:w-1/3 w-full",
+  };
+
+  const buttonAlignment = {
+    left: "justify-start",
+    center: "justify-center",
+    right: "justify-end",
+  };
+
   return (
     <section className={`relative overflow-hidden ${heroTypes[type]}`}>
       {/* Imagen de fondo */}
-      <picture>
-        <source srcSet={srcImg.mobile} media="(max-width: 768px)" />
-        <source srcSet={srcImg.desktop} media="(min-width: 769px)" />
+      <picture className="absolute inset-0 z-0">
+        <source srcSet={srcImg?.mobile} media="(max-width: 880px)" />
+        <source srcSet={srcImg?.desktop} media="(min-width: 881px)" />
         <img
-          src={srcImg}
+          src={srcImg?.desktop || srcImg}
           alt={alt}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="w-full h-full object-cover object-top"
           fetchPriority="high"
           decoding="async"
         />
       </picture>
 
       {/* Overlay */}
-      <div
-        className={`absolute inset-0 bg-linear-to-b 
-          from-[rgba(23,44,72,0.6)] 
-          to-[rgba(26,46,74,0.7)] 
-          dark:from-[rgba(0,0,0,0.4)] 
-          dark:to-[rgba(0,0,0,0.7)]
-          ${type === "secondary" ? "rounded-2xl" : ""}
-        `}
-      />
+      {overlay && (
+        <div
+          className={`absolute inset-0 z-10 bg-gradient-to-b
+            from-[rgba(23,44,72,0.6)]
+            to-[rgba(26,46,74,0.7)]
+            dark:from-[rgba(0,0,0,0.4)]
+            dark:to-[rgba(0,0,0,0.7)]
+            ${type === "secondary" ? "rounded-2xl" : ""}
+          `}
+        />
+      )}
 
       {/* Contenido */}
-      <div
-        className={`relative flex items-center justify-center px-4 ${heroTypes[type]}`}
-      >
+      <div className="absolute inset-0 z-20 flex items-center">
         <div
-          className={`text-center flex items-center flex-col justify-center h-full px-4 ${
-            type === "primary" ? "max-w-4xl" : "max-w-2xl"
-          }`}
+          className={`flex container mx-auto px-6 w-full ${alignmentClasses[textPosition]}`}
         >
-          <h1
-            className={`text-white font-black leading-tight tracking-tight 
-              ${
-                type === "primary"
-                  ? "text-3xl sm:text-4xl lg:text-5xl"
-                  : "text-2xl sm:text-3xl lg:text-4xl"
-              }`}
+          <div
+            className={`flex flex-col text-center ${sizeClasses[size]} ${alignText[textPosition]}`}
           >
-            {title}
-          </h1>
-
-          {description && (
-            <p
-              className={`mt-6 mx-auto text-gray-100
+            <h1
+              className={`text-white font-black leading-tight tracking-tight
                 ${
                   type === "primary"
-                    ? "max-w-2xl text-lg sm:text-xl"
-                    : "max-w-xl text-base sm:text-lg"
+                    ? "text-3xl sm:text-4xl lg:text-5xl"
+                    : "text-2xl sm:text-3xl lg:text-4xl"
                 }`}
             >
-              {description}
-            </p>
-          )}
+              {title}
+            </h1>
 
-          {showButton && (
-            <div className="flex gap-2 row-auto flex-nowrap">
-              <Button
-                className="mt-8"
-                type="primary"
-                variant="solid"
-                size="lg"
-                onClick={onButtonClick}
+            {description && (
+              <p
+                className={`mt-6 text-gray-100
+                  ${
+                    type === "primary"
+                      ? "text-lg sm:text-xl"
+                      : "text-base sm:text-lg"
+                  } ${textPosition === "center" ? "mx-auto" : ""}`}
               >
-                {buttonText}
-              </Button>
-              <Button
-                className="mt-8 text-white border-white hover:border-brand-primary hover:bg-brand-primary "
-                type="secondary"
-                variant="outline"
-                size="lg"
-                onClick={onButtonClickSecond}
+                {description}
+              </p>
+            )}
+
+            {showButton && (
+              <div
+                className={`mt-8 flex gap-4 flex-wrap ${buttonAlignment[textPosition]}`}
               >
-                {buttonTextSecond}
-              </Button>
-            </div>
-          )}
+                <Button
+                  type="primary"
+                  variant="solid"
+                  size="lg"
+                  onClick={onButtonClick}
+                >
+                  {buttonText}
+                </Button>
+
+                <Button
+                  className="text-white border-white hover:border-brand-primary hover:bg-brand-primary"
+                  type="secondary"
+                  variant="outline"
+                  size="lg"
+                  onClick={onButtonClickSecond}
+                >
+                  {buttonTextSecond}
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
