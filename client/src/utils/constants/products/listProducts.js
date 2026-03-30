@@ -67,7 +67,7 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_28,
         estandar: null,
       },
-      piezasPorPaquete: 253,
+      piezasPorPaquete: 230,
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
@@ -165,6 +165,42 @@ const CatalogoProductos = Object.freeze({
         alt: "jubileo-355-cristal",
       },
     },
+    {
+      id: "sq-250-cristal",
+      unidad: UnidadesDeMedida.MILILITRO,
+      nombre: "SQ",
+      volumen: 250,
+      categorias: [CategoriaProducto.AGUA], // Se clasifica en "Agua y bebidas"
+      rosca: {
+        diametro: CodigoRosca.ROSCA_38,
+        estandar: null, // Generalmente estas botellas de boca ancha no usan estándar GPI
+      },
+      piezasPorPaquete: 210, // O 121 según el paquete que elijas de la imagen
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/sq-250-cristal.webp",
+        alt: "SQ 250ml cristal",
+      },
+    },
+    {
+      id: "sq-250-cristal-121", // ID diferenciado para evitar colisiones
+      unidad: UnidadesDeMedida.MILILITRO,
+      nombre: "SQ",
+      volumen: 250,
+      categorias: [CategoriaProducto.AGUA],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_38,
+        estandar: null,
+      },
+      piezasPorPaquete: 121, // Aquí está la diferencia clave
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/sq-250-cristal-121.webp", // Pueden compartir la misma imagen
+        alt: "SQ 250ml cristal - Paquete 121 pzs",
+      },
+    },
 
     // * COMPLEMENTOS - AGUA
     {
@@ -235,17 +271,17 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 198,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
         src: "/assets/product_img//licorera-1000-500.webp",
         alt: "licorera-500-cristal",
       },
     },
     {
-      id: "piñera-930-cristal",
+      id: "piñera-920-cristal",
       unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
       nombre: "Piñera",
-      volumen: 930,
+      volumen: 920,
       categorias: [CategoriaProducto.AMENIDADES],
       rosca: {
         diametro: CodigoRosca.ROSCA_28,
@@ -255,8 +291,27 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/assets/product_img//piñera-930.webp",
-        alt: "piñera-930-cristal",
+        src: "/assets/product_img//piñera-920.webp",
+        alt: "piñera-920-cristal",
+      },
+    },
+    {
+      id: "promocional-1l-colores",
+      unidad: UnidadesDeMedida.LITRO, // Nota el cambio a Litro o 1000ml
+      nombre: "Promocional",
+      volumen: 1000,
+      categorias: [CategoriaProducto.AGUA, CategoriaProducto.PROMOCIONALES],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_45,
+        estandar: null,
+      },
+      piezasPorPaquete: 105,
+      // Usamos un array si el paquete es surtido o permite elegir
+      color: [ColorProducto.COLORES],
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/promocional-1l-multicolor.webp",
+        alt: "Botella Promocional 1L colores varios",
       },
     },
 
