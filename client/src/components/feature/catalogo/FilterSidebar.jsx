@@ -20,7 +20,7 @@ export default function FilterSidebar({ filters, onFilterChange, onClearAll }) {
       >
         <div className="sticky top-24 space-y-8">
           <header className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold">Filtros</h2>
+            <p className="text-2xl font-bold">Filtros</p>
             <Button size="sm" variant="outline" onClick={onClearAll}>
               Limpiar
             </Button>
