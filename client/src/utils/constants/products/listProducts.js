@@ -13,7 +13,7 @@ const CategoriaProducto = Object.freeze({
 
 const EtiquetaProducto = Object.freeze({
   STOCK: "Stock",
-  PEDIDO: "Pedido",
+  PEDIDO: "Bajo pedido",
   MULTICOLOR: "Multi color",
   PERSONALIZADO: "Color bajo pedido",
 });
@@ -67,11 +67,11 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_28,
         estandar: null,
       },
-      piezasPorPaquete: 253,
+      piezasPorPaquete: 230,
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/img-r28-sinfin--250.png",
+        src: "/assets/product_img//img-r28-sinfin--250.webp",
         alt: "sinfin-250-cristal",
       },
     },
@@ -89,7 +89,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/img-r28-sinfin-500.png",
+        src: "/assets/product_img//img-r28-sinfin-500.webp",
         alt: "sinfin-500-cristal",
       },
     },
@@ -107,7 +107,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/img-r28-sinfin-1000.png",
+        src: "/assets/product_img//img-r28-sinfin-1000.webp",
         alt: "sinfin-1000-cristal",
       },
     },
@@ -125,7 +125,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/img-r28-sinfin-1500.png",
+        src: "/assets/product_img//img-r28-sinfin-1500.webp",
         alt: "sinfin-1500-cristal",
       },
     },
@@ -143,7 +143,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/olas_rombo_r-28.png",
+        src: "/assets/product_img//olas_rombo_r-28.webp",
         alt: "olas-rombo-500-cristal",
       },
     },
@@ -161,8 +161,44 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/jubileo-r28-cristal.png",
+        src: "/assets/product_img//jubileo-r28-cristal.webp",
         alt: "jubileo-355-cristal",
+      },
+    },
+    {
+      id: "sq-250-cristal",
+      unidad: UnidadesDeMedida.MILILITRO,
+      nombre: "SQ",
+      volumen: 250,
+      categorias: [CategoriaProducto.AGUA], // Se clasifica en "Agua y bebidas"
+      rosca: {
+        diametro: CodigoRosca.ROSCA_38,
+        estandar: null, // Generalmente estas botellas de boca ancha no usan estándar GPI
+      },
+      piezasPorPaquete: 210, // O 121 según el paquete que elijas de la imagen
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/sq-250-cristal.webp",
+        alt: "SQ 250ml cristal",
+      },
+    },
+    {
+      id: "sq-250-cristal-121", // ID diferenciado para evitar colisiones
+      unidad: UnidadesDeMedida.MILILITRO,
+      nombre: "SQ",
+      volumen: 250,
+      categorias: [CategoriaProducto.AGUA],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_38,
+        estandar: null,
+      },
+      piezasPorPaquete: 121, // Aquí está la diferencia clave
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/sq-250-cristal-121.webp", // Pueden compartir la misma imagen
+        alt: "SQ 250ml cristal - Paquete 121 pzs",
       },
     },
 
@@ -181,8 +217,26 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.COLORES,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "/tapa_cintillo-r-28.png",
+        src: "/assets/product_img//tapa_cintillo-r-28.webp",
         alt: "tapa-cintillo-rosca-28",
+      },
+    },
+    {
+      id: "tapa-cintillo-colores-rosca-28",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Tapa Cintillo Colores",
+      volumen: null,
+      categorias: [CategoriaProducto.AGUA, CategoriaProducto.COMPLEMENTOS],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_28,
+        estandar: null,
+      },
+      piezasPorPaquete: 4000,
+      color: ColorProducto.COLORES,
+      etiquetas: [EtiquetaProducto.PEDIDO],
+      img: {
+        src: "/assets/product_img//tapa-cintillo.webp",
+        alt: "tapa-cintillo-colores-rosca-28",
       },
     },
     {
@@ -199,7 +253,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.COLORES,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "/tapa-1.png",
+        src: "/assets/product_img//tapa-1.webp",
         alt: "refresquera-rosca-28",
       },
     },
@@ -219,7 +273,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/licorera-1000-500.png",
+        src: "/assets/product_img//licorera-1000-500.webp",
         alt: "licorera-1000-cristal",
       },
     },
@@ -235,17 +289,17 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 198,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/licorera-1000-500.png",
+        src: "/assets/product_img//licorera-1000-500.webp",
         alt: "licorera-500-cristal",
       },
     },
     {
-      id: "piñera-930-cristal",
+      id: "piñera-920-cristal",
       unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
       nombre: "Piñera",
-      volumen: 930,
+      volumen: 920,
       categorias: [CategoriaProducto.AMENIDADES],
       rosca: {
         diametro: CodigoRosca.ROSCA_28,
@@ -255,8 +309,27 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/piñera-930.png",
-        alt: "piñera-930-cristal",
+        src: "/assets/product_img//piñera-920.webp",
+        alt: "piñera-920-cristal",
+      },
+    },
+    {
+      id: "promocional-1l-colores",
+      unidad: UnidadesDeMedida.LITRO, // Nota el cambio a Litro o 1000ml
+      nombre: "Promocional",
+      volumen: 1000,
+      categorias: [CategoriaProducto.AGUA, CategoriaProducto.PROMOCIONALES],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_45,
+        estandar: null,
+      },
+      piezasPorPaquete: 105,
+      // Usamos un array si el paquete es surtido o permite elegir
+      color: [ColorProducto.COLORES],
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/promocional-1l-multicolor.webp",
+        alt: "Botella Promocional 1L colores varios",
       },
     },
 
@@ -275,7 +348,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/agronomica-cristal.png",
+        src: "/assets/product_img//agronomica-cristal.webp",
         alt: "agroquimica-1000-cristal",
       },
     },
@@ -293,7 +366,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.HUMO,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "/agronomica-humo.png",
+        src: "/assets/product_img//agronomica-humo.webp",
         alt: "agroquimica-1000-humo",
       },
     },
@@ -311,7 +384,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMBAR,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/agronomica-ambar.png",
+        src: "/assets/product_img//agronomica-ambar.webp",
         alt: "agroquimica-1000-ambar",
       },
     },
@@ -327,9 +400,9 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 240,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/lavatrastes-400.png",
+        src: "/assets/product_img//lavatrastes-400.webp",
         alt: "lavatrastes-400-cristal",
       },
     },
@@ -345,9 +418,9 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 180,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "/lavatrastes-900.png",
+        src: "/assets/product_img//lavatrastes-900.webp",
         alt: "lavatrastes-900-cristal",
       },
     },
@@ -365,7 +438,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/lavatrastes-1300.png",
+        src: "/assets/product_img//lavatrastes-1300.webp",
         alt: "lavatrastes-1300-cristal",
       },
     },
@@ -383,7 +456,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/garrafa-4000.png",
+        src: "/assets/product_img//garrafa-4000.webp",
         alt: "garrafa-4000-cristal",
       },
     },
@@ -401,7 +474,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/garrafa-5000.png",
+        src: "/assets/product_img//garrafa-5000.webp",
         alt: "garrafa-5000-cristal",
       },
     },
@@ -419,7 +492,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/garrafa-10000.png",
+        src: "/assets/product_img//garrafa-10000.webp",
         alt: "garrafa-10000-cristal",
       },
     },
@@ -433,11 +506,11 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_28,
         estandar: null,
       },
-      piezasPorPaquete: 160,
+      piezasPorPaquete: 180,
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "/gatillera-250.png",
+        src: "/assets/product_img//gatillera-250.webp",
         alt: "gatillera-250-cristal",
       },
     },
@@ -452,10 +525,10 @@ const CatalogoProductos = Object.freeze({
         estandar: null,
       },
       piezasPorPaquete: 110,
-      color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      color: ColorProducto.COLORES,
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "/multiusos-2000.png",
+        src: "/assets/product_img//multiusos-2000.webp",
         alt: "multiusos-2000-cristal",
       },
     },
@@ -473,7 +546,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "trigger-500-cristal.png",
+        src: "/assets/product_img/trigger-500-cristal.webp",
         alt: "trigger-500-cristal",
       },
     },
@@ -491,7 +564,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "trigger-500-blanco.png",
+        src: "/assets/product_img/trigger-500-blanco.webp",
         alt: "trigger-500-blanco",
       },
     },
@@ -511,7 +584,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "boston-60.png",
+        src: "/assets/product_img/boston-60.webp",
         alt: "boston-60-cristal",
       },
     },
@@ -529,7 +602,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "boston-250-r415.png",
+        src: "/assets/product_img/boston-250-r415.webp",
         alt: "boston-250-cristal",
       },
     },
@@ -547,7 +620,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "/boston-250-r415.png",
+        src: "/assets/product_img//boston-250-r415.webp",
         alt: "boston-250-2-cristal",
       },
     },
@@ -565,7 +638,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "boston-500-sm.png",
+        src: "/assets/product_img/boston-500-sm.webp",
         alt: "boston-500-cristal",
       },
     },
@@ -583,7 +656,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "boston-900.png",
+        src: "/assets/product_img/boston-900.webp",
         alt: "boston-900-cristal",
       },
     },
@@ -601,7 +674,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "boston-900.png",
+        src: "/assets/product_img/boston-900.webp",
         alt: "boston-1000-cristal",
       },
     },
@@ -617,11 +690,11 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_38,
         estandar: null,
       },
-      piezasPorPaquete: 456,
+      piezasPorPaquete: 455,
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "espciero-alto.png",
+        src: "/assets/product_img/espciero-alto.webp",
         alt: "especiero-alto-120-cristal",
       },
     },
@@ -639,8 +712,47 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "espciero-corto.png",
+        src: "/assets/product_img/espciero-corto.webp",
         alt: "especiero-corto-120-cristal",
+      },
+    },
+    {
+      id: "especiero-1100ml",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Especiero",
+      volumen: 1100,
+      categorias: [CategoriaProducto.ESPECIEROS],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_63,
+        estandar: null,
+      },
+      piezasPorPaquete: 108,
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/especiero-1100.webp",
+        alt: "especiero-1100ml",
+      },
+    },
+    {
+      id: "tapa-flapper-rosca-38",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Tapa Flapper Especiero",
+      volumen: null,
+      categorias: [
+        CategoriaProducto.ESPECIEROS,
+        CategoriaProducto.COMPLEMENTOS,
+      ],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_38,
+        estandar: null,
+      },
+      piezasPorPaquete: 1000,
+      color: ColorProducto.COLORES,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/tapa_flapper.webp",
+        alt: "tapa-flapper-rosca-38",
       },
     },
 
@@ -659,7 +771,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "oval-60-125.png",
+        src: "/assets/product_img/oval-60-125.webp",
         alt: "oval-60-cristal",
       },
     },
@@ -677,7 +789,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "oval-60-125.png",
+        src: "/assets/product_img/oval-60-125.webp",
         alt: "oval-125-cristal",
       },
     },
@@ -695,7 +807,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "oval-60-125.png",
+        src: "/assets/product_img/oval-60-125.webp",
         alt: "oval-250-cristal",
       },
     },
@@ -713,7 +825,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "silueta-125.png",
+        src: "/assets/product_img/silueta-125.webp",
         alt: "silueta-125-cristal",
       },
     },
@@ -731,8 +843,26 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "silueta-500.png",
+        src: "/assets/product_img/silueta-500.webp",
         alt: "silueta-500-cristal",
+      },
+    },
+    {
+      id: "campanita-250-cristal",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Campanita",
+      volumen: 250,
+      categorias: [CategoriaProducto.COSMETICO],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_24,
+        estandar: RoscaEstandar.GPI_410,
+      },
+      piezasPorPaquete: 180,
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/campanita-60.webp",
+        alt: "campanita-250-cristal",
       },
     },
     {
@@ -749,8 +879,26 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "campanita-60.png",
+        src: "/assets/product_img/campanita-60.webp",
         alt: "campanita-500-cristal",
+      },
+    },
+    {
+      id: "campana-30-cristal",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Campana",
+      volumen: 30,
+      categorias: [CategoriaProducto.COSMETICO],
+      rosca: {
+        diametro: CodigoRosca.ROSCA_18,
+        estandar: null,
+      },
+      piezasPorPaquete: 900,
+      color: ColorProducto.CRISTAL,
+      etiquetas: [EtiquetaProducto.STOCK],
+      img: {
+        src: "/assets/product_img/campanita-500.webp",
+        alt: "campana-30-cristal",
       },
     },
     {
@@ -767,7 +915,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "campanita-500.png",
+        src: "/assets/product_img/campanita-500.webp",
         alt: "campana-50-cristal",
       },
     },
@@ -785,7 +933,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "campana-500.png",
+        src: "/assets/product_img/campana-500.webp",
         alt: "campana-500-cristal",
       },
     },
@@ -803,7 +951,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "camapana-250.png",
+        src: "/assets/product_img/camapana-250.webp",
         alt: "campana-250-cristal",
       },
     },
@@ -821,9 +969,9 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 1500,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "lapiz-25.png",
+        src: "/assets/product_img/lapiz-25.webp",
         alt: "lapiz-25-cristal",
       },
     },
@@ -841,7 +989,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "invertidad-30.png",
+        src: "/assets/product_img/invertidad-30.webp",
         alt: "invertida-30-cristal",
       },
     },
@@ -855,11 +1003,11 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_18,
         estandar: null,
       },
-      piezasPorPaquete: 900,
+      piezasPorPaquete: 1000,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "institucional.png",
+        src: "/assets/product_img/institucional.webp",
         alt: "institucional-30-cristal",
       },
     },
@@ -873,11 +1021,11 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_18,
         estandar: null,
       },
-      piezasPorPaquete: 900,
+      piezasPorPaquete: 1000,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "cilindrica.png",
+        src: "/assets/product_img/cilindrica.webp",
         alt: "cilindrica-30-cristal",
       },
     },
@@ -895,7 +1043,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "cilindrica.png",
+        src: "/assets/product_img/cilindrica.webp",
         alt: "cilindrica-40-cristal",
       },
     },
@@ -911,9 +1059,9 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 900,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "cubo-40.png",
+        src: "/assets/product_img/cubo-40.webp",
         alt: "cubo-40-cristal",
       },
     },
@@ -931,7 +1079,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "farma-40.png",
+        src: "/assets/product_img/farma-40.webp",
         alt: "farma-40-cristal",
       },
     },
@@ -949,7 +1097,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "oliva-45.png",
+        src: "/assets/product_img/oliva-45.webp",
         alt: "Oliva-45-cristal",
       },
     },
@@ -967,7 +1115,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "oval-60-125.png",
+        src: "/assets/product_img/oval-60-125.webp",
         alt: "Oval-60-cristal",
       },
     },
@@ -989,7 +1137,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "farma-240-24.png",
+        src: "/assets/product_img/farma-240-24.webp",
         alt: "farma-125-cristal",
       },
     },
@@ -1007,7 +1155,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "farma-125-blanco.png",
+        src: "/assets/product_img/farma-125-blanco.webp",
         alt: "farma-125-blanco",
       },
     },
@@ -1025,7 +1173,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMBAR,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "farma-125-ambar.png",
+        src: "/assets/product_img/farma-125-ambar.webp",
         alt: "farma-125-ambar",
       },
     },
@@ -1047,7 +1195,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "farma-240-24.png",
+        src: "/assets/product_img/farma-240-24.webp",
         alt: "farma-240-cristal",
       },
     },
@@ -1065,7 +1213,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "farma-125-blanco.png",
+        src: "/assets/product_img/farma-125-blanco.webp",
         alt: "farma-240-blanco",
       },
     },
@@ -1083,7 +1231,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMBAR,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "farma-125-ambar.png",
+        src: "/assets/product_img/farma-125-ambar.webp",
         alt: "farma-240-ambar",
       },
     },
@@ -1102,7 +1250,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "pastillero-110.png",
+        src: "/assets/product_img/pastillero-110.webp",
         alt: "pastillero-110-cristal",
       },
     },
@@ -1117,7 +1265,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "pastillero-110-blanco.png",
+        src: "/assets/product_img/pastillero-110-blanco.webp",
         alt: "pastillero-110-blanco",
       },
     },
@@ -1132,7 +1280,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMBAR,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "pastillero-110-ambar.png",
+        src: "/assets/product_img/pastillero-110-ambar.webp",
         alt: "pastillero-110-ambar",
       },
     },
@@ -1147,7 +1295,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AZUL,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "pastillero-110-azul.png",
+        src: "/assets/product_img/pastillero-110-azul.webp",
         alt: "pastillero-110-azul",
       },
     },
@@ -1162,7 +1310,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMARILLO,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "pastillero-110-amarillo.png",
+        src: "/assets/product_img/pastillero-110-amarillo.webp",
         alt: "pastillero-110-amarillo",
       },
     },
@@ -1181,7 +1329,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "pastillero-150-cristal.png",
+        src: "/assets/product_img/pastillero-150-cristal.webp",
         alt: "pastillero-150-cristal",
       },
     },
@@ -1196,7 +1344,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "pastillero-150-blanco.png",
+        src: "/assets/product_img/pastillero-150-blanco.webp",
         alt: "pastillero-150-blanco",
       },
     },
@@ -1211,7 +1359,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMBAR,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "pastillero-150-ambar.png",
+        src: "/assets/product_img/pastillero-150-ambar.webp",
         alt: "pastillero-150-ambar",
       },
     },
@@ -1226,7 +1374,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AZUL,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "pastillero-150-azul.png",
+        src: "/assets/product_img/pastillero-150-azul.webp",
         alt: "pastillero-150-azul",
       },
     },
@@ -1241,7 +1389,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.AMARILLO,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "pastillero-150-amarillo.png",
+        src: "/assets/product_img/pastillero-150-amarillo.webp",
         alt: "pastillero-150-amarillo",
       },
     },
@@ -1259,11 +1407,11 @@ const CatalogoProductos = Object.freeze({
         diametro: CodigoRosca.ROSCA_24,
         estandar: null,
       },
-      piezasPorPaquete: 500,
+      piezasPorPaquete: 1000,
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "tapa_inviolable.png",
+        src: "/assets/product_img/tapa_inviolable.webp",
         alt: "tapa-inviolable-r24",
       },
     },
@@ -1274,11 +1422,11 @@ const CatalogoProductos = Object.freeze({
       volumen: null,
       categorias: [CategoriaProducto.FARMACIA],
       rosca: { diametro: CodigoRosca.ROSCA_38, estandar: null },
-      piezasPorPaquete: 500,
+      piezasPorPaquete: 1000,
       color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "tapa-children.png",
+        src: "/assets/product_img/tapa-children.webp",
         alt: "tapa-children-r38",
       },
     },
@@ -1289,12 +1437,27 @@ const CatalogoProductos = Object.freeze({
       volumen: null,
       categorias: [CategoriaProducto.FARMACIA],
       rosca: { diametro: CodigoRosca.ROSCA_38, estandar: null },
-      piezasPorPaquete: 500,
+      piezasPorPaquete: 2000,
       color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa-ciega.png",
+        src: "/assets/product_img/tapa-ciega.webp",
         alt: "tapa-Ciega-r38",
+      },
+    },
+    {
+      id: "tapa-Chupon-r63",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Tapa Chupon",
+      volumen: null,
+      categorias: [CategoriaProducto.FARMACIA],
+      rosca: { diametro: CodigoRosca.ROSCA_63, estandar: null },
+      piezasPorPaquete: 1000,
+      color: ColorProducto.COLORES,
+      etiquetas: [EtiquetaProducto.PEDIDO],
+      img: {
+        src: "/assets/product_img/tapa-chupon.webp",
+        alt: "tapa-Chupon-r63",
       },
     },
 
@@ -1312,7 +1475,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "tarro_250.png",
+        src: "/assets/product_img/tarro_250.webp",
         alt: "tarro-250-cristal",
       },
     },
@@ -1331,7 +1494,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "tarro_500.png",
+        src: "/assets/product_img/tarro_500.webp",
         alt: "tarro-500-cristal",
       },
     },
@@ -1346,11 +1509,11 @@ const CatalogoProductos = Object.freeze({
       volumen: 1000,
       categorias: [CategoriaProducto.TARROS],
       rosca: { diametro: CodigoRosca.ROSCA_63, estandar: null },
-      piezasPorPaquete: 104,
+      piezasPorPaquete: 105,
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "tarro_1000_.png",
+        src: "/assets/product_img/tarro_1000_.webp",
         alt: "tarro-1000-cristal",
       },
     },
@@ -1365,7 +1528,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.COLORES,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.PERSONALIZADO],
       img: {
-        src: "tarro_colores.png",
+        src: "/assets/product_img/tarro_colores.webp",
         alt: "tarro-1000-Colores",
       },
     },
@@ -1384,7 +1547,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "Tapa_Tarro_.png",
+        src: "/assets/product_img/Tapa_Tarro_.webp",
         alt: "tapa-tarro-r63",
       },
     },
@@ -1402,7 +1565,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.CRISTAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "vitrilero_cuadrado.png",
+        src: "/assets/product_img/vitrilero_cuadrado.webp",
         alt: "vitrolero-cuadrado-2k",
       },
     },
@@ -1419,9 +1582,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_110, estandar: null },
       piezasPorPaquete: 60,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.PEDIDO],
+      etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "vitrilero_1000.png",
+        src: "/assets/product_img/vitrilero_1000.webp",
         alt: "vitrolero-1k",
       },
     },
@@ -1438,9 +1601,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_110, estandar: null },
       piezasPorPaquete: 32,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "vitrilero_1_2_galon.png",
+        src: "/assets/product_img/vitrilero_1_2_galon.webp",
         alt: "vitrolero-medio-galon",
       },
     },
@@ -1457,9 +1620,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_110, estandar: null },
       piezasPorPaquete: 25,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "vitrilero_1_galon.png",
+        src: "/assets/product_img/vitrilero_1_galon.webp",
         alt: "vitrolero-1-galon",
       },
     },
@@ -1474,11 +1637,11 @@ const CatalogoProductos = Object.freeze({
       volumen: null,
       categorias: [CategoriaProducto.TARROS, CategoriaProducto.COMPLEMENTOS],
       rosca: { diametro: CodigoRosca.ROSCA_110, estandar: null },
-      piezasPorPaquete: null,
-      color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      piezasPorPaquete: 400,
+      color: ColorProducto.COLORES,
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa_vitrilero.png",
+        src: "/assets/product_img/tapa_vitrilero.webp",
         alt: "tapa-vitrolero-r110",
       },
     },
@@ -1496,7 +1659,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.COLORES,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "cilindro_colores.png",
+        src: "/assets/product_img/cilindro_colores.webp",
         alt: "Cilindro-1000-colores",
       },
     },
@@ -1510,11 +1673,17 @@ const CatalogoProductos = Object.freeze({
       volumen: null,
       categorias: [CategoriaProducto.COMPLEMENTOS],
       rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
-      piezasPorPaquete: 480,
-      color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      piezasPorPaquete: 500,
+      color: [
+        ColorProducto.CRISTAL,
+        "/",
+        ColorProducto.BLANCO,
+        "/",
+        ColorProducto.NEGRO,
+      ],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "trigger_economico.png",
+        src: "/assets/product_img/trigger_economico.webp",
         alt: "Trigger-Economico-r-28",
       },
     },
@@ -1527,9 +1696,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
       piezasPorPaquete: 500,
       color: ColorProducto.CRISTAL,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "trigger-industrial.png",
+        src: "/assets/product_img/trigger-industrial.webp",
         alt: "Trigger-Industrial-r-28",
       },
     },
@@ -1543,9 +1712,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
       piezasPorPaquete: 500,
       color: ColorProducto.COLORES,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "Trigger-cola-de-pato.png",
+        src: "/assets/product_img/Trigger-cola-de-pato.webp",
         alt: "Trigger-Cola-Pato-r-28",
       },
     },
@@ -1560,7 +1729,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "mini-trigger-28.png",
+        src: "/assets/product_img/mini-trigger-28.webp",
         alt: "Trigger-Mini-28",
       },
     },
@@ -1572,11 +1741,11 @@ const CatalogoProductos = Object.freeze({
       volumen: null,
       categorias: [CategoriaProducto.COMPLEMENTOS],
       rosca: { diametro: CodigoRosca.ROSCA_24, estandar: null },
-      piezasPorPaquete: 900,
+      piezasPorPaquete: 1500,
       color: ColorProducto.COLORES,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "mini-trigger-24.png",
+        src: "/assets/product_img/mini-trigger-24.webp",
         alt: "Trigger-Mini-24",
       },
     },
@@ -1589,9 +1758,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_18, estandar: null },
       piezasPorPaquete: 1000,
       color: ColorProducto.COLORES,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "atomizaro_boston_1.png",
+        src: "/assets/product_img/atomizaro_boston_1.webp",
         alt: "Atomizador-Boston-18",
       },
     },
@@ -1604,9 +1773,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_20, estandar: null },
       piezasPorPaquete: 2500,
       color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "atomizaro_boston_1.png",
+        src: "/assets/product_img/atomizaro_boston_1.webp",
         alt: "Atomizador-Boston-20",
       },
     },
@@ -1619,9 +1788,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_24, estandar: null },
       piezasPorPaquete: 1000,
       color: ColorProducto.COLORES,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "atomizaro_boston_1.png",
+        src: "/assets/product_img/atomizaro_boston_1.webp",
         alt: "Atomizador-Boston-24",
       },
     },
@@ -1634,9 +1803,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
       piezasPorPaquete: 1000,
       color: ColorProducto.COLORES,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      etiquetas: [EtiquetaProducto.PEDIDO, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "atomizaro_boston_1.png",
+        src: "/assets/product_img/atomizaro_boston_1.webp",
         alt: "Atomizador-Boston-28",
       },
     },
@@ -1650,9 +1819,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
       piezasPorPaquete: 1000,
       color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "bomba-dosificadora.png",
+        src: "/assets/product_img/bomba-dosificadora.webp",
         alt: "Bomba-Dosificadora-28",
       },
     },
@@ -1665,9 +1834,9 @@ const CatalogoProductos = Object.freeze({
       rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
       piezasPorPaquete: 600,
       color: ColorProducto.AZUL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "bomba-dosificadora-reforzada.png",
+        src: "/assets/product_img/bomba-dosificadora-reforzada.webp",
         alt: "Bomba-Dosificadora-28-A",
       },
     },
@@ -1683,7 +1852,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
       img: {
-        src: "bomba-dosificadora.png",
+        src: "/assets/product_img/bomba-dosificadora.webp",
         alt: "Bomba-Dosificadora-24-A",
       },
     },
@@ -1698,7 +1867,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa-sport.png",
+        src: "/assets/product_img/tapa-sport.webp",
         alt: "Sport-r-28",
       },
     },
@@ -1713,7 +1882,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.COLORES,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa_sport.png",
+        src: "/assets/product_img/tapa_sport.webp",
         alt: "Sport-r-63",
       },
     },
@@ -1725,12 +1894,27 @@ const CatalogoProductos = Object.freeze({
       volumen: null,
       categorias: [CategoriaProducto.COMPLEMENTOS],
       rosca: { diametro: CodigoRosca.ROSCA_18, estandar: null },
-      piezasPorPaquete: 1000,
-      color: ColorProducto.COLORES,
-      etiquetas: [EtiquetaProducto.STOCK, EtiquetaProducto.MULTICOLOR],
+      piezasPorPaquete: 2000,
+      color: [ColorProducto.CRISTAL, "/", ColorProducto.BLANCO],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa-ciega-p.png",
+        src: "/assets/product_img/tapa-ciega-p.webp",
         alt: "Sport-Tapa-Ciega-r-18",
+      },
+    },
+    {
+      id: "Sport-Tapa-refresquera-r-28",
+      unidad: UnidadesDeMedida.MILILITRO, // utiliza el objeto, con la propiedad que corresponda
+      nombre: "Tapa Refresquera",
+      volumen: null,
+      categorias: [CategoriaProducto.COMPLEMENTOS],
+      rosca: { diametro: CodigoRosca.ROSCA_28, estandar: null },
+      piezasPorPaquete: 3500,
+      color: [ColorProducto.COLORES],
+      etiquetas: [EtiquetaProducto.PEDIDO],
+      img: {
+        src: "/assets/product_img/tapa-refresquera.webp",
+        alt: "Sport-Tapa-refresquera-r-28",
       },
     },
     {
@@ -1744,7 +1928,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.BLANCO,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa-doble-pared.png",
+        src: "/assets/product_img/tapa-doble-pared.webp",
         alt: "doble-pared-r-18",
       },
     },
@@ -1759,10 +1943,10 @@ const CatalogoProductos = Object.freeze({
         estandar: RoscaEstandar.GPI_410,
       },
       piezasPorPaquete: 1000,
-      color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      color: [ColorProducto.BLANCO, "/", ColorProducto.CRISTAL],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "flip-flop-1.png",
+        src: "/assets/product_img/flip-flop-1.webp",
         alt: "Flip-Top-r-18",
       },
     },
@@ -1778,10 +1962,10 @@ const CatalogoProductos = Object.freeze({
         estandar: RoscaEstandar.GPI_410,
       },
       piezasPorPaquete: 1000,
-      color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      color: [ColorProducto.BLANCO, "/", ColorProducto.CRISTAL],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "flip-flop-2.png",
+        src: "/assets/product_img/flip-flop-2.webp",
         alt: "Flip-Top-r-20",
       },
     },
@@ -1796,10 +1980,10 @@ const CatalogoProductos = Object.freeze({
         estandar: RoscaEstandar.GPI_410,
       },
       piezasPorPaquete: 1000,
-      color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      color: [ColorProducto.BLANCO, "/", ColorProducto.CRISTAL],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "flip-flop-3.png",
+        src: "/assets/product_img/flip-flop-3.webp",
         alt: "Flip-Top-r-24-410",
       },
     },
@@ -1814,10 +1998,10 @@ const CatalogoProductos = Object.freeze({
         estandar: RoscaEstandar.GPI_415,
       },
       piezasPorPaquete: 1000,
-      color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      color: [ColorProducto.BLANCO, "/", ColorProducto.CRISTAL],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "flip-flop-2.png",
+        src: "/assets/product_img/flip-flop-2.webp",
         alt: "Flip-Top-r-24-415",
       },
     },
@@ -1832,10 +2016,10 @@ const CatalogoProductos = Object.freeze({
         estandar: RoscaEstandar.GPI_410,
       },
       piezasPorPaquete: 1000,
-      color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      color: [ColorProducto.BLANCO, "/", ColorProducto.CRISTAL],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "flip-flop-2.png",
+        src: "/assets/product_img/flip-flop-2.webp",
         alt: "Flip-Top-r-28-410",
       },
     },
@@ -1853,7 +2037,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.NATURAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "flip-flop-natural.png",
+        src: "/assets/product_img/flip-flop-natural.webp",
         alt: "Flip-Top-r-28-410",
       },
     },
@@ -1869,9 +2053,9 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 1000,
       color: ColorProducto.BLANCO,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "tapa-disk-top.png",
+        src: "/assets/product_img/tapa-disk-top.webp",
         alt: "Tapa-Disk-Top-r-24-415",
       },
     },
@@ -1889,7 +2073,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.NATURAL,
       etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "disk-top-sup.png",
+        src: "/assets/product_img/disk-top-sup.webp",
         alt: "Tapa-Disk-Top-r-20-410",
       },
     },
@@ -1905,9 +2089,9 @@ const CatalogoProductos = Object.freeze({
       },
       piezasPorPaquete: 1000,
       color: ColorProducto.NATURAL,
-      etiquetas: [EtiquetaProducto.STOCK],
+      etiquetas: [EtiquetaProducto.PEDIDO],
       img: {
-        src: "disk-top-sup.png",
+        src: "/assets/product_img/disk-top-sup.webp",
         alt: "Tapa-Disk-Top-r-28-415",
       },
     },
@@ -1925,7 +2109,7 @@ const CatalogoProductos = Object.freeze({
       color: ColorProducto.NATURAL,
       etiquetas: [EtiquetaProducto.STOCK],
       img: {
-        src: "tapa-disk-top.png",
+        src: "/assets/product_img/tapa-disk-top.webp",
         alt: "Tapa-Disk-Top-r-28-410",
       },
     },
